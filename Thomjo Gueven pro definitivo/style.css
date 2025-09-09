@@ -1,0 +1,559 @@
+
+:root{
+  --black:#000000;
+  --beige:#f5f5dc;
+  --ink:#111;
+  --muted:#666;
+  --card:#ffffff;
+  --shadow:0 8px 30px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color:var(--beige);
+  color:var(--ink);
+  line-height:1.5;
+}
+.container{max-width:1100px;margin:0 auto;padding:0 20px;}
+.page-top{padding-top:110px;padding-bottom:40px;}
+.page-title{color:#000;margin:0 0 16px;font-weight:800;}
+
+/* Header */
+.header{
+  position:fixed; inset:0 auto auto 0; width:100%;
+  background-color:rgba(0,0,0,.88);
+  backdrop-filter:saturate(1.2) blur(6px);
+  color:var(--beige);
+  z-index:1000;
+  transition:all .25s ease;
+  box-shadow:0 2px 10px rgba(0,0,0,.20);
+}
+.header.scrolled{ background-color:rgba(0,0,0,.95); padding:6px 0; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; padding:12px 0; }
+.brand{display:flex;align-items:center;gap:10px;color:var(--beige);text-decoration:none;font-weight:800}
+.brand-logo{height:40px; width:auto; border-radius:10px; transition:transform .25s ease, height .25s ease}
+.header.scrolled .brand-logo{ height:30px; transform:translateY(0) }
+.brand-name{font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center}
+.nav a{color:var(--beige);text-decoration:none;font-weight:600;padding:6px 10px;border-radius:8px;opacity:.95;transition:background .2s ease, color .2s ease, opacity .2s}
+.nav a:hover{background:var(--beige); color:#000;}
+.nav a.active{background:var(--beige);color:#000;}
+.cart-icon{display:flex;align-items:center;gap:8px}
+.badge{display:none;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:999px;background:#fff;color:#000;font-size:.75rem;padding:0 6px}
+
+/* Hero + slider */
+.hero{position:relative;height:88vh;margin-top:76px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;border-radius:0 0 24px 24px}
+.hero-slides{position:absolute;inset:0;}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;}
+.hero-slide.is-active{opacity:1;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.45))}
+.hero-content{position:relative;z-index:2;max-width:720px;padding:0 16px}
+.hero-content h1{font-size:clamp(2.2rem, 3vw + 1rem, 3.2rem);font-weight:800}
+.hero-content p{font-size:1.15rem;margin:12px 0 18px;opacity:.95}
+.hero-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:none;color:#fff;font-size:1.2rem;padding:8px 10px;border-radius:10px;z-index:3;cursor:pointer}
+.hero-nav:hover{background:rgba(0,0,0,.7)}
+.hero-nav.prev{left:10px}
+.hero-nav.next{right:10px}
+
+/* Buttons */
+.btn{background:#000;color:var(--beige);padding:12px 18px;font-weight:800;border:none;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s ease, background .2s ease, color .2s}
+.btn:hover{background:var(--beige);color:#000;transform:translateY(-1px)}
+.btn.secondary{background:#222;color:#eee}
+.btn.secondary:hover{background:#eee;color:#222}
+
+/* Grid & Product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:10px 0 40px}
+.card.product{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:10px;transition:transform .2s ease, box-shadow .2s ease; padding-bottom:10px;}
+.card.product img{width:100%;height:230px;object-fit:cover}
+.card.product:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.card.product h3{font-size:1rem;padding:0 12px;margin-top:6px}
+.card.product .price{font-weight:800;padding:0 12px 6px}
+.card.product .qty{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:0 12px 12px}
+.card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+
+/* Cart */
+.row{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.col{min-width:0}
+.cartTable{width:100%;border-collapse:collapse;margin-top:10px}
+.cartTable th,.cartTable td{border-bottom:1px solid rgba(0,0,0,.08);padding:10px;text-align:left}
+.item-actions{text-align:right}
+.totalBox{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field input{padding:10px;border:1px solid rgba(0,0,0,.18);border-radius:10px}
+.error{color:#ef4444;font-size:.85rem}
+.req{color:#ef4444}
+.notice{font-size:.8rem;opacity:.8;margin-top:6px}
+
+/* Sections */
+.quienes{text-align:center;padding:48px 0}
+.quienes p{max-width:820px;margin:10px auto 0;font-size:1.05rem}
+
+/* Footer & WhatsApp float */
+.site-footer{background:#000;color:var(--beige);padding:24px 0;margin-top:30px}
+.site-footer a{color:var(--beige)}
+.wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:999px;background:#000;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer;z-index:1001;opacity:.92;transition:transform .2s ease, opacity .2s ease}
+.wa-float:hover{transform:translateY(-2px);opacity:1}
+.wa-float-icon{width:28px;height:28px;object-fit:contain;filter:invert(1)}
+
+/* Animations */
+.fade-in{animation:fadeIn .6s ease both}
+@keyframes fadeIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+
+/* Responsive */
+@media (max-width:900px){
+  .row{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .nav{gap:6px}
+  .brand-name{display:none}
+}
+
+
+/* Watermark logo in hero */
+.hero-watermark{
+  position:absolute; right:16px; bottom:16px; width:72px; height:auto; opacity:.8; filter:drop-shadow(0 3px 8px rgba(0,0,0,.45));
+  animation:wmPulse 4s ease-in-out infinite alternate;
+}
+@keyframes wmPulse{ from{opacity:.55; transform:scale(1)} to{opacity:.9; transform:scale(1.04)} }
+.hero-cta{display:flex; gap:10px; justify-content:center}
+
+/* Modal (quick buy) */
+.modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.35); backdrop-filter:blur(6px); z-index:1200;}
+.modal{position:fixed; inset:0; display:grid; place-items:center; z-index:1201;}
+.modal[hidden], .modal-backdrop[hidden]{display:none;}
+.modal-content{background:#fff; border-radius:16px; width:min(940px, 94vw); max-height:90vh; overflow:auto; box-shadow:var(--shadow); animation:fadeIn .25s ease both}
+.modal-body{display:grid; grid-template-columns:1.2fr 1fr; gap:18px; padding:18px}
+.modal-media img{width:100%; height:100%; object-fit:cover; border-radius:12px}
+.modal-info h3{margin-bottom:6px}
+.modal-info .muted{color:var(--muted)}
+.modal-actions{display:flex; gap:10px; margin:10px 0}
+.modal-close{position:absolute; top:10px; right:12px; background:#000; color:#fff; border:none; width:32px; height:32px; border-radius:8px; cursor:pointer}
+.related{margin-top:12px}
+.related-wrap{display:flex; gap:10px; overflow:auto; padding-bottom:6px}
+.related-card{min-width:150px; background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:12px; box-shadow:var(--shadow); overflow:hidden}
+.related-card img{width:100%; height:100px; object-fit:cover}
+.related-card .meta{padding:8px; font-size:.9rem}
+.related-card button{width:100%; border-radius:0 0 12px 12px}
+.btn.small{padding:8px 12px; font-weight:700; font-size:.9rem}
+
+@media (max-width:900px){
+  .modal-body{grid-template-columns:1fr}
+  .modal-media img{height:240px}
+}
+
+/* Centrar imágenes de productos */
+.product img { display: block; margin: 0 auto; }
+
+
+/* Mejoras visuales */
+
+/* Productos con transición suave */
+.product img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 10px;
+}
+.product img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Botones con efecto */
+.btn {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Carrito filas hover */
+table tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Carrusel transición */
+.carousel img {
+  transition: opacity 0.6s ease-in-out;
+  border-radius: 12px;
+}
+
+/* Tarjetas más suaves */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+
+/* Imágenes de productos simétricas y centradas */
+.product img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* Botón de carrito más bonito */
+.item-actions .btn {
+  margin: 4px auto;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ff4d4d;
+  color: white;
+  transition: background 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+}
+.item-actions .btn:hover {
+  background: #e60000;
+  transform: scale(1.05);
+}
+
+
+/* Imagen en carrito más elegante */
+.cart table img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Input de cantidad más compacto */
+.cart table input[type="number"] {
+  width: 60px;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+/* Botón "Añadir al carrito" más atractivo */
+.product .btn {
+  background: linear-gradient(135deg, #ff7b00, #ff4d4d);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 10px 16px;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 10px auto 0;
+}
+.product .btn:hover {
+  background: linear-gradient(135deg, #ff944d, #e60000);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+
+/* Botón eliminar elegante */
+.item-actions .btn {
+  margin: 4px auto;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.item-actions .btn:hover {
+  background: linear-gradient(135deg, #ff6666, #990000);
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* Botón checkout atractivo */
+.checkout-btn {
+  background: linear-gradient(135deg, #00c851, #007e33);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  display: block;
+  text-align: center;
+}
+.checkout-btn:hover {
+  background: linear-gradient(135deg, #33d98c, #006622);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Tabla del carrito más atractiva */
+.cart table {
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  width: 100%;
+}
+.cart table th {
+  background: #f5f5f5;
+  padding: 10px;
+  text-align: center;
+}
+.cart table td {
+  background: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+
+/* Cards de productos con estilo elegante */
+.product {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Imagen del producto centrada y consistente */
+.product img {
+  display: block;
+  margin: 0 auto 12px;
+  width: 100%;
+  max-width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* Título del producto */
+.product h3 {
+  font-size: 1.1rem;
+  margin: 8px 0;
+  color: #333;
+}
+
+/* Precio del producto */
+.product .price {
+  font-size: 1rem;
+  color: #ff4d4d;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+
+/* Animación de rebote */
+@keyframes cart-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  50% { transform: scale(0.9); }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Animación de highlight */
+@keyframes cart-highlight {
+  0% { background-color: #00c851; }
+  100% { background-color: transparent; }
+}
+
+.cart-icon.bounce {
+  animation: cart-bounce 0.6s ease;
+}
+.cart-icon.highlight {
+  animation: cart-highlight 0.8s ease;
+}
+
+
+/* Contador del carrito */
+.cart-counter {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4d4d;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 4px 7px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  animation: none;
+}
+
+/* Animación pop */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+.cart-counter.pop {
+  animation: pop 0.3s ease;
+}
+
+
+/* --- Refinamiento de los productos --- */
+.product {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Imagen centrada y proporcionada */
+.product img {
+  margin: 0 auto 12px;
+  width: 100%;
+  max-width: 160px;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Botón añadir con espacio elegante */
+.product button {
+  margin-top: 14px;
+  margin-bottom: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Input cantidad más corto y centrado */
+.product .quantity-input {
+  width: 60px;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin: 8px auto;
+  display: block;
+}
+
+
+/* --- Refinamiento del carrito --- */
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cart-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Imagen más compacta */
+.cart-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  margin-right: 14px;
+  border-radius: 6px;
+}
+
+/* Información del producto */
+.cart-item-details {
+  flex: 1;
+  margin-right: 14px;
+}
+.cart-item-details h4 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+.cart-item-details p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+}
+
+/* Input cantidad estilizado */
+.cart-item .quantity-input {
+  width: 55px;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* Botones más elegantes */
+.cart-item button {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-left: 8px;
+}
+.cart-item button:hover {
+  background: #e63c3c;
+}
+
+
+/* --- Productos Premium --- */
+.product {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.product:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Imagen centrada con zoom suave */
+.product img {
+  margin: 0 auto 12px;
+  max-width: 180px;
+  height: 180px;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+.product:hover img {
+  transform: scale(1.05);
+}
+
+/* Botón centrado con efecto pop */
+.product button {
+  margin: 14px auto 0;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+  display: inline-block;
+}
+.product button:active {
+  transform: scale(1.1);
+}

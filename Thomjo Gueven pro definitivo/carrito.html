@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrito | Thomjo Gueven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+  <header class="header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="images/logo.png" alt="Logo Thomjo Gueven">
+      <span class="brand-name">Thomjo Gueven</span>
+    </a>
+    <nav class="nav">
+      <a data-nav="index" href="index.html">Inicio</a>
+      <a data-nav="productos" href="productos.html">Productos</a>
+      <a data-nav="quienes" href="index.html#quienes">Quiénes Somos</a>
+      <a data-nav="ig" href="https://www.instagram.com/thomjo_gueven/" target="_blank" rel="noopener">Instagram</a>
+      <a data-nav="wa" href="https://wa.me/573150277254" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="cart-icon" data-nav="carrito" href="carrito.html">Carrito <span class="badge" data-cart-badge style="display:none">0</span></a>
+    </nav>
+  </div>
+</header>
+
+  <main class="container page-top fade-in">
+    <div class="row">
+      <div class="col">
+        <div class="card">
+          <h3>Tu carrito</h3>
+          <table class="cartTable">
+            <thead>
+              <tr><th></th><th>Producto</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+          <div class="totalBox" id="totalBox"></div>
+          <div style="display:flex; gap:10px; margin-top:8px">
+            <button class="btn secondary" id="clearCart">Vaciar carrito</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card form">
+          <h3>Finalizar compra</h3>
+          <form id="checkoutForm" novalidate>
+            <div class="field">
+              <label for="nombre">Nombre completo<span class="req">*</span></label>
+              <input type="text" id="nombre" required>
+              <small class="error" data-for="nombre"></small>
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono<span class="req">*</span></label>
+              <input type="tel" id="telefono" placeholder="+57 3xx xxx xxxx" required>
+              <small class="error" data-for="telefono"></small>
+            </div>
+            <div class="field">
+              <label for="direccion">Dirección<span class="req">*</span></label>
+              <input type="text" id="direccion" required>
+              <small class="error" data-for="direccion"></small>
+            </div>
+            <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+            <p class="notice">Tus datos no se almacenan en servidores; solo se usan para generar el mensaje de WhatsApp en tu dispositivo.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <p>Síguenos en 
+      <a href="https://www.instagram.com/thomjo_gueven/" target="_blank" rel="noopener">Instagram</a> | 
+      <a href="https://wa.me/573150277254" target="_blank" rel="noopener">WhatsApp</a>
+    </p>
+    <p><a href="#">Términos y Condiciones</a> | <a href="#">Política de Privacidad</a></p>
+    <p>© 2025 Thomjo Gueven</p>
+  </div>
+</footer>
+<div class="wa-float" id="waFloat" title="Escríbenos por WhatsApp">
+  <img src="images/logo.png" alt="WA" class="wa-float-icon">
+</div>
+
+  <script>
+    var bodyEl = document.getElementById('cartBody');
+    var totalBox = document.getElementById('totalBox');
+    var clearBtn = document.getElementById('clearCart');
+    var form = document.getElementById('checkoutForm');
+
+    document.addEventListener('DOMContentLoaded', function(){
+      TG.UI.renderCart(bodyEl, totalBox);
+      clearBtn.addEventListener('click', function(){ TG.Cart.clear(); TG.UI.renderCart(bodyEl, totalBox); });
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var nombre = document.getElementById('nombre').value.trim();
+        var telefono = document.getElementById('telefono').value.trim();
+        var direccion = document.getElementById('direccion').value.trim();
+        var setErr = function(id,msg){ var s=document.querySelector('.error[data-for="'+id+'"]'); if(s) s.textContent=msg||''; };
+        var ok = true;
+        if(!nombre){ setErr('nombre','Ingresa tu nombre.'); ok=false; } else setErr('nombre');
+        var digits = telefono.replace(/[^\d]/g,'');
+        if(!telefono){ setErr('telefono','Ingresa tu teléfono.'); ok=false; }
+        else if(digits.length<7 || digits.length>15){ setErr('telefono','Teléfono no válido.'); ok=false; }
+        else setErr('telefono');
+        if(!direccion){ setErr('direccion','Ingresa la dirección.'); ok=false; } else setErr('direccion');
+
+        var items = TG.Cart.items();
+        if(items.length===0){ alert('Tu carrito está vacío. Agrega productos antes de continuar.'); return; }
+        if(!ok) return;
+
+        TG.UI.sendWhatsApp({nombre: nombre, telefono: telefono, direccion: direccion});
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thomjo Gueven — Gorras Yankees</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script defer src="app.js"></script>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+  <header class="header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="images/logo.png" alt="Logo Thomjo Gueven">
+      <span class="brand-name">Thomjo Gueven</span>
+    </a>
+    <nav class="nav">
+      <a data-nav="index" href="index.html">Inicio</a>
+      <a data-nav="productos" href="productos.html">Productos</a>
+      <a data-nav="quienes" href="index.html#quienes">Quiénes Somos</a>
+      <a data-nav="ig" href="https://www.instagram.com/thomjo_gueven/" target="_blank" rel="noopener">Instagram</a>
+      <a data-nav="wa" href="https://wa.me/573150277254" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="cart-icon" data-nav="carrito" href="carrito.html">Carrito <span class="badge" data-cart-badge style="display:none">0</span></a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero" data-hero>
+    <div class="hero-slides" data-hero-slides>
+      <img src="images/gorra_blanca.jpg" alt="Gorra Blanca" loading="eager" class="hero-slide">
+      <img src="images/gorra_roja.jpg" alt="Gorra Roja" loading="lazy" class="hero-slide">
+      <img src="images/gorra_azul.jpg" alt="Gorra Azul" loading="lazy" class="hero-slide">
+      <img src="images/gorra_verde.jpg" alt="Gorra  Verde" loading="lazy" class="hero-slide">
+      <img src="images/gorra_gris.jpg" alt="Gorra  Gris" loading="lazy" class="hero-slide">
+      <img src="images/gorra_negra.jpg" alt="Gorra Negra" loading="lazy" class="hero-slide">
+      <img src="images/camisa_blanca.jpg" alt="Camisa Blanca" loading="lazy" class="hero-slide">
+      <img src="images/camisa_gris.jpg" alt="Camisa Gris" loading="lazy" class="hero-slide">
+      <img src="images/camisa_beige.jpg" alt="Camisa Beige" loading="lazy" class="hero-slide">
+      </div>
+    <button class="hero-nav prev" data-hero-prev aria-label="Anterior">◀</button>
+    <button class="hero-nav next" data-hero-next aria-label="Siguiente">▶</button>
+
+    <div class="hero-overlay"></div>
+    <img class="hero-watermark" src="images/logo.png" alt="Logo" aria-hidden="true">
+    <div class="hero-content fade-in">
+      <h1>Estilo que trasciende</h1>
+      <p>Gorras Yankees de calidad premium. Lúcete todos los días.</p>
+      <div class="hero-cta">
+        <a href="productos.html" class="btn">Ver catálogo</a>
+        <button class="btn" data-quickbuy>Comprar ahora</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="quienes container fade-in" id="quienes">
+    <h2>Quiénes Somos</h2>
+    <p>
+      En <strong>Thomjo Gueven</strong> diseñamos experiencias, no solo gorras. 
+      Elegimos materiales confiables y acabados de primera para que cada pieza te acompañe
+      con comodidad y actitud. Creamos colecciones seleccionadas que combinan tradición y
+      tendencia, para que tu estilo hable por ti.
+    </p>
+  </section>
+
+  <footer class="site-footer">
+  <div class="container">
+    <p>Síguenos en 
+      <a href="https://www.instagram.com/thomjo_gueven/" target="_blank" rel="noopener">Instagram</a> | 
+      <a href="https://wa.me/573150277254" target="_blank" rel="noopener">WhatsApp</a>
+    </p>
+    <p><a href="#">Términos y Condiciones</a> | <a href="#">Política de Privacidad</a></p>
+    <p>© 2025 Thomjo Gueven</p>
+  </div>
+</footer>
+<div class="wa-float" id="waFloat" title="Escríbenos por WhatsApp">
+  <img src="images/logo.png" alt="WA" class="wa-float-icon">
+</div>
+
+  <div class="modal-backdrop" data-modal-backdrop hidden></div>
+  <div class="modal" id="quickModal" hidden role="dialog" aria-modal="true" aria-labelledby="qmTitle">
+    <div class="modal-content">
+      <button class="modal-close" data-modal-close aria-label="Cerrar">×</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="qmImg" src="" alt="" loading="lazy">
+        </div>
+        <div class="modal-info">
+          <h3 id="qmTitle"></h3>
+          <p id="qmDesc" class="muted"></p>
+          <div class="price" id="qmPrice"></div>
+          <div class="qty" style="margin:10px 0">
+            <label for="qmQty" class="muted">Cantidad</label>
+            <input type="number" id="qmQty" min="1" value="1">
+          </div>
+          <div class="modal-actions">
+            <button class="btn" id="qmAdd">Añadir al carrito</button>
+            <button class="btn secondary" id="qmBuy">Comprar ahora</button>
+          </div>
+          <div class="related">
+            <h4>También te puede gustar</h4>
+            <div class="related-wrap" id="qmRelated"></div>
+            <a href="productos.html" class="btn secondary small">Ver todo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
